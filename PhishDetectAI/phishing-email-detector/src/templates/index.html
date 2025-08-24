@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishDetectAI Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background-color: #f2f2f2; }
+        .safe { background-color: #d4edda; }
+        .suspicious { background-color: #fff3cd; }
+        .phishing { background-color: #f8d7da; }
+    </style>
+</head>
+<body>
+    <h2>PhishDetectAI Email Risk Dashboard</h2>
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Body</th>
+            <th>Risk Score</th>
+            <th>Label</th>
+            <th>Explanation</th>
+        </tr>
+        {% for email in emails %}
+        <tr class="{{ email.label|lower }}">
+            <td>{{ email.subject }}</td>
+            <td>{{ email.body }}</td>
+            <td>{{ email.risk_score }}</td>
+            <td>{{ email.label }}</td>
+            <td>{{ email.explanation }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
